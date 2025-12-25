@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BikeRentalClient.Views.ProfilePage"
+             Title="Профиль"
+             BackgroundColor="White">
+
+    <Grid Padding="30">
+        <ScrollView>
+            <VerticalStackLayout Spacing="25" VerticalOptions="Start">
+
+                <Label Text="Информация о профиле" 
+                       FontSize="24" 
+                       FontAttributes="Bold" 
+                       TextColor="Black" 
+                       Margin="0,0,0,10"/>
+
+                <VerticalStackLayout Spacing="15">
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Имя пользователя" TextColor="Gray" FontSize="13" />
+                        <Label Text="{Binding UserName}" FontSize="18" TextColor="Black" />
+                        <BoxView HeightRequest="1" Color="#F0F0F0" Margin="0,5,0,0" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Электронная почта" TextColor="Gray" FontSize="13" />
+                        <Label Text="{Binding UserEmail}" FontSize="18" TextColor="Black" />
+                        <BoxView HeightRequest="1" Color="#F0F0F0" Margin="0,5,0,0" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Роль" TextColor="Gray" FontSize="13" />
+                        <Label Text="{Binding UserRole}" FontSize="18" TextColor="Black" />
+                        <BoxView HeightRequest="1" Color="#F0F0F0" Margin="0,5,0,0" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+
+                <Button Text="Выйти из системы" 
+                        Command="{Binding LogoutCommand}"
+                        BackgroundColor="#D32F2F" 
+                        TextColor="White"
+                        HeightRequest="50"
+                        CornerRadius="8"
+                        Margin="0,20,0,0" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ActivityIndicator IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Color="{StaticResource PrimaryColor}" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BikeRentalClient.Views.RentalsPage"
+             Title="Мои аренды"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <Grid Grid.Row="0" 
+              ColumnDefinitions="*, Auto" 
+              Padding="20,15" 
+              BackgroundColor="White">
+
+            <Label Text="История аренд и активные аренды" 
+                   TextColor="Gray" 
+                   FontSize="14"
+                   VerticalOptions="Center" />
+
+            <Button Grid.Column="1" 
+                    Text="Обновить" 
+                    Command="{Binding LoadMyRentalsCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource PrimaryColor}"
+                    FontAttributes="Bold" />
+        </Grid>
+
+        <RefreshView Grid.Row="1" 
+                     Command="{Binding LoadMyRentalsCommand}" 
+                     IsRefreshing="{Binding IsLoading}"
+                     RefreshColor="{StaticResource PrimaryColor}">
+
+            <CollectionView ItemsSource="{Binding Rentals}" 
+                            SelectionMode="None"
+                            EmptyView="У вас пока нет аренд">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="White" 
+                               Margin="15,5" 
+                               Padding="15" 
+                               CornerRadius="10"
+                               BorderColor="#F0F0F0"
+                               HasShadow="False">
+
+                            <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto">
+
+                                <Label Grid.Column="0" Text="{Binding BikeModel}" 
+                                       FontSize="18" FontAttributes="Bold" TextColor="Black" />
+
+                                <Label Grid.Column="1" Text="{Binding TotalCost, StringFormat='{0:N0} ₽'}" 
+                                       FontSize="16" FontAttributes="Bold" 
+                                       TextColor="{StaticResource PrimaryColor}" />
+
+                                <VerticalStackLayout Grid.Row="1" Grid.Column="0" Margin="0,5,0,0" Spacing="2">
+                                    <Label Text="{Binding StartTime, StringFormat='От: {0:dd.MM HH:mm}'}" 
+                                           FontSize="15" TextColor="Gray" />
+
+                                    <Label Text="{Binding EndTime, StringFormat='До: {0:dd.MM HH:mm}'}" 
+                                           FontSize="15" TextColor="Gray">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding EndTime}" Value="{x:Null}">
+                                                <Setter Property="IsVisible" Value="False" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </VerticalStackLayout>
+                                <Label Grid.Row="2" Grid.Column="0" Margin="0,5,0,0">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding RentalStatusId}" Value="1">
+                                            <Setter Property="Text" Value="● Активна" />
+                                            <Setter Property="TextColor" Value="Green" />
+                                            <Setter Property="FontSize" Value="16" />
+                                            <Setter Property="FontAttributes" Value="Bold" />
+                                        </DataTrigger>
+
+                                        <DataTrigger TargetType="Label" Binding="{Binding RentalStatusId}" Value="2">
+                                            <Setter Property="Text" Value="● Завершена" />
+                                            <Setter Property="TextColor" Value="Gray" />
+                                            <Setter Property="FontSize" Value="16" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+
+                                <Button Grid.Column="1" Grid.Row="1" Grid.RowSpan="2"
+                                    Text="Вернуть" 
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.CompleteRentalCommand}"
+                                    CommandParameter="{Binding Id}"
+                                    BackgroundColor="#FF3B30"
+                                    TextColor="White"
+                                    HeightRequest="35"
+                                    CornerRadius="5"
+                                    Padding="10,0"
+                                    VerticalOptions="End"
+                                    IsVisible="False">
+                                    <Button.Triggers>
+                                        <DataTrigger TargetType="Button" Binding="{Binding RentalStatusId}" Value="1">
+                                            <Setter Property="IsVisible" Value="True" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <ActivityIndicator Grid.Row="1" IsRunning="{Binding IsLoading}" VerticalOptions="Center" HorizontalOptions="Center" Color="{StaticResource PrimaryColor}" />
+
+        <Label Grid.Row="1" Text="{Binding ErrorMessage}" TextColor="Red" HorizontalOptions="Center" VerticalOptions="Center">
+            <Label.Triggers>
+                <DataTrigger TargetType="Label" Binding="{Binding ErrorMessage.Length}" Value="0">
+                    <Setter Property="IsVisible" Value="False" />
+                </DataTrigger>
+            </Label.Triggers>
+        </Label>
+    </Grid>
+</ContentPage>

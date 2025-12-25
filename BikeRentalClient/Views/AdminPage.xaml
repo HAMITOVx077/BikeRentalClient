@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BikeRentalClient.Views.AdminPage"
+             xmlns:vm="clr-namespace:BikeRentalClient.ViewModels"
+             Title="Управление">
+
+    <RefreshView Command="{Binding LoadDataCommand}" IsRefreshing="{Binding IsLoading}">
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Новый велосипед" FontSize="18" FontAttributes="Bold" />
+                    <Entry Placeholder="Модель" Text="{Binding NewModelName}" BackgroundColor="Transparent" />
+                    <Entry Placeholder="Цена (час)" Text="{Binding NewPrice}" Keyboard="Numeric" BackgroundColor="Transparent" />
+                    <Button Text="Добавить" BackgroundColor="{StaticResource PrimaryColor}" TextColor="White"
+                            Command="{Binding AddBikeCommand}" 
+                            CornerRadius="5"
+                            HeightRequest="45" />
+                </VerticalStackLayout>
+
+                <BoxView HeightRequest="1" Color="#EEE" Margin="0,10" />
+
+                <Label Text="Велосипеды" FontSize="18" FontAttributes="Bold" />
+                <CollectionView ItemsSource="{Binding Bikes}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="*, Auto" Padding="0,10">
+                                <VerticalStackLayout VerticalOptions="Center">
+                                    <Label Text="{Binding Model}" FontSize="16" />
+                                    <Label Text="{Binding PricePerHour, StringFormat='{0:C}/час'}" FontSize="13" TextColor="Gray" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="Удалить" 
+                                        TextColor="Red" BackgroundColor="Transparent"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminViewModel}}, Path=DeleteBikeCommand}"
+                                        CommandParameter="{Binding Id}" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <BoxView HeightRequest="1" Color="#EEE" Margin="0,10" />
+
+                <Label Text="Активные аренды" FontSize="18" FontAttributes="Bold" />
+                <CollectionView ItemsSource="{Binding ActiveRentals}">
+                    <CollectionView.EmptyView>
+                        <Label Text="Нет активных аренд" HorizontalOptions="Center" TextColor="Gray" Margin="0,20"/>
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="*, Auto" Padding="0,10">
+                                <VerticalStackLayout VerticalOptions="Center">
+                                    <Label Text="{Binding BikeModel}" FontSize="16" />
+                                    <Label Text="{Binding UserLogin, StringFormat='Арендовал: {0}'}" FontSize="13" TextColor="Gray" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="Стоп" 
+                                        BackgroundColor="#FF9800" TextColor="White" FontSize="12" HeightRequest="35"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminViewModel}}, Path=StopRentalCommand}"
+                                        CommandParameter="{Binding Id}" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BikeRentalClient.Views.RegisterPage"
+             Title="Регистрация"
+             BackgroundColor="White">
+
+    <Grid Padding="30">
+        <ScrollView VerticalOptions="Center">
+            <VerticalStackLayout Spacing="25">
+
+                <VerticalStackLayout Spacing="10" Margin="0,0,0,10">
+                    <Label Text="Создать аккаунт" 
+                           FontSize="28" 
+                           FontAttributes="Bold" 
+                           TextColor="Black" />
+                    <Label Text="Заполните данные для регистрации" 
+                           FontSize="14" 
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="18">
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Логин" TextColor="Gray" FontSize="12" Margin="4,0" />
+                        <Entry Text="{Binding Login}" 
+                               Placeholder="Придумайте логин"
+                               HeightRequest="45"
+                               BackgroundColor="Transparent" />
+                        <BoxView HeightRequest="1" Color="#F0F0F0" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Email" TextColor="Gray" FontSize="12" Margin="4,0" />
+                        <Entry Text="{Binding Email}" 
+                               Placeholder="example@mail.com"
+                               Keyboard="Email"
+                               HeightRequest="45"
+                               BackgroundColor="Transparent" />
+                        <BoxView HeightRequest="1" Color="#F0F0F0" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Пароль" TextColor="Gray" FontSize="12" Margin="4,0" />
+                        <Entry Text="{Binding Password}" 
+                               Placeholder="••••••••"
+                               IsPassword="True"
+                               HeightRequest="45"
+                               BackgroundColor="Transparent" />
+                        <BoxView HeightRequest="1" Color="#F0F0F0" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Подтверждение пароля" TextColor="Gray" FontSize="12" Margin="4,0" />
+                        <Entry Text="{Binding ConfirmPassword}" 
+                               Placeholder="Повторите пароль"
+                               IsPassword="True"
+                               HeightRequest="45"
+                               BackgroundColor="Transparent" />
+                        <BoxView HeightRequest="1" Color="#F0F0F0" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+
+                <Label Text="{Binding ErrorMessage}" 
+                       TextColor="#D32F2F" 
+                       FontSize="13" 
+                       HorizontalOptions="Start" 
+                       Margin="4,0" />
+
+                <VerticalStackLayout Spacing="10" Margin="0,10,0,0">
+                    <Button Text="Зарегистрироваться" 
+                            Command="{Binding RegisterCommand}"
+                            BackgroundColor="{StaticResource PrimaryColor}" 
+                            TextColor="White"
+                            HeightRequest="50"
+                            CornerRadius="8">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding IsBusy}" Value="True">
+                                <Setter Property="IsEnabled" Value="False" />
+                                <Setter Property="Text" Value="Создание..." />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+
+                    <Button Text="Уже есть аккаунт? Войти" 
+                            Command="{Binding GoToLoginCommand}"
+                            BackgroundColor="Transparent"
+                            TextColor="{StaticResource PrimaryColor}"
+                            HeightRequest="50" />
+                </VerticalStackLayout>
+
+                <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                                   IsVisible="{Binding IsBusy}" 
+                                   Color="{StaticResource PrimaryColor}" 
+                                   HorizontalOptions="Center" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

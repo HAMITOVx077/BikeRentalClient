@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BikeRentalClient.Views.BikesPage"
+             Title="Велосипеды"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <Grid Grid.Row="0" 
+              ColumnDefinitions="Auto, *, Auto" 
+              Padding="20,15" 
+              BackgroundColor="White">
+
+            <Switch x:Name="AvailableSwitch"
+                    IsToggled="{Binding ShowOnlyAvailable}"
+                    OnColor="{StaticResource PrimaryColor}"
+                    VerticalOptions="Center" />
+
+            <Label Grid.Column="1" 
+                   Text="Только свободные" 
+                   TextColor="Gray" 
+                   FontSize="14"
+                   VerticalOptions="Center" 
+                   Margin="10,0,0,0" />
+
+            <Button Grid.Column="2" 
+                    Text="Обновить" 
+                    Command="{Binding LoadBikesCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource PrimaryColor}"
+                    FontAttributes="Bold" />
+        </Grid>
+
+        <RefreshView Grid.Row="1" 
+                     Command="{Binding LoadBikesCommand}" 
+                     IsRefreshing="{Binding IsLoading}"
+                     RefreshColor="{StaticResource PrimaryColor}">
+
+            <CollectionView ItemsSource="{Binding Bikes}" 
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="White" 
+                               Margin="15,5" 
+                               Padding="15" 
+                               CornerRadius="10"
+                               BorderColor="#F0F0F0"
+                               HasShadow="False">
+
+                            <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto">
+                                <Label Grid.Column="0" Text="{Binding Model}" 
+                                       FontSize="18" FontAttributes="Bold" TextColor="Black" />
+
+                                <Label Grid.Column="1" Text="{Binding PricePerHour, StringFormat='{0:N0} ₽/ч'}" 
+                                       FontSize="16" FontAttributes="Bold" TextColor="{StaticResource PrimaryColor}" />
+
+                                <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Margin="0,5,0,0">
+                                    <Label FontSize="13">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsAvailable}" Value="True">
+                                                <Setter Property="Text" Value="Доступен для аренды" />
+                                                <Setter Property="TextColor" Value="Green" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsAvailable}" Value="False">
+                                                <Setter Property="Text" Value="Сейчас занят" />
+                                                <Setter Property="TextColor" Value="Red" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </HorizontalStackLayout>
+
+                                <Button Grid.Column="1" Grid.Row="1"
+                                        Text="Взять" 
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RentBikeCommand}"
+                                        CommandParameter="{Binding Id}"
+                                        IsVisible="{Binding IsAvailable}"
+                                        BackgroundColor="{StaticResource PrimaryColor}"
+                                        TextColor="White"
+                                        HeightRequest="35"
+                                        CornerRadius="5"
+                                        Padding="10,0" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <ActivityIndicator Grid.Row="1" IsRunning="{Binding IsLoading}" VerticalOptions="Center" HorizontalOptions="Center" Color="{StaticResource PrimaryColor}" />
+        <Label Grid.Row="1" 
+       Text="{Binding ErrorMessage}" 
+       TextColor="Red" 
+       HorizontalOptions="Center" 
+       VerticalOptions="Center">
+            <Label.Triggers>
+                <DataTrigger TargetType="Label" Binding="{Binding ErrorMessage.Length}" Value="0">
+                    <Setter Property="IsVisible" Value="False" />
+                </DataTrigger>
+                <DataTrigger TargetType="Label" Binding="{Binding ErrorMessage.Length}" Value="0">
+                    <Setter Property="IsVisible" Value="True" />
+                </DataTrigger>
+            </Label.Triggers>
+        </Label>
+    </Grid>
+</ContentPage>
